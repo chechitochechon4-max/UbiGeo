@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UbiGeo | Compartir ubicación</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+            text-align: center;
+            padding: 40px 15px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: auto;
+            padding: 30px;
+            background: #1e293b;
+            border-radius: 15px;
+        }
+
+        button {
+            background: #1687f8;
+            color: white;
+            border: none;
+            padding: 14px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        #resultado {
+            margin-top: 20px;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>📍 UbiGeo</h1>
+        <p>Comparte tu ubicación de forma voluntaria.</p>
+
+        <button onclick="obtenerUbicacion()">
+            Compartir mi ubicación
+        </button>
+
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        function obtenerUbicacion() {
+            const resultado = document.getElementById("resultado");
+
+            if (!navigator.geolocation) {
+                resultado.innerText =
+                    "Tu navegador no admite geolocalización.";
+                return;
+            }
+
+            resultado.innerText =
+                "Esperando autorización de ubicación...";
+
+            navigator.geolocation.getCurrentPosition(
+                function(posicion) {
+                    const lat = posicion.coords.latitude;
+                    const lon = posicion.coords.longitude;
+
+                    resultado.innerHTML = `
+                        <h3>Ubicación compartida</h3>
+                        <p>Latitud: ${lat}</p>
+                        <p>Longitud: ${lon}</p>
+                        <a target="_blank"
+                           rel="noopener"
+                           href="https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=16/${lat}/${lon}">
+                           Ver ubicación en el mapa
+                        </a>
+                    `;
+                },
+                function(error) {
+                    resultado.innerText =
+                        "No se pudo obtener la ubicación. Verifica los permisos.";
+                }
+            );
+        }
+    </script>
+
+</body>
+</html>
